@@ -1,0 +1,26 @@
+[project]
+name = "coupon-redemption-service"
+version = "0.1.0"
+description = "Proof-of-concept FastAPI + PostgreSQL coupon redemption service with strict concurrency, expiry, cancellation reversal, and idempotency guarantees."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.115.0",
+    "uvicorn>=0.32.0",
+    "asyncpg>=0.30.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
